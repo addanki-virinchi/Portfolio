@@ -1,235 +1,228 @@
+%-------------------------
+% ATS-Optimized Resume — Virinchi Addanki
+% Font: Arial (via helvet) | Blue & Black Layout
+%-------------------------
+
 \documentclass[a4paper,10pt]{article}
-%-----------------------------------------------------------
-\usepackage[top=0.75in, bottom=0.75in, left=0.55in, right=0.85in]{geometry}
-\usepackage{graphicx}
-\usepackage{url}
-\usepackage{palatino}
-\usepackage{booktabs}
+
+\usepackage[top=0.48in, bottom=0.48in, left=0.55in, right=0.55in]{geometry}
+\usepackage[scaled]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
 \usepackage{hyperref}
-\fontfamily{garamond}
-\selectfont
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
 
 \hypersetup{
     colorlinks=true,
-    linkcolor=blue,
-    urlcolor=cyan
+    urlcolor=linkblue,
+    hidelinks=false
 }
 
-\urlstyle{same}
-
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-
-\usepackage{color}
-\definecolor{mygrey}{gray}{0.75}
-\textheight=9.8in
-\raggedbottom
-
-\setlength{\tabcolsep}{0in}
-\newcommand{\isep}{-2 pt}
-\newcommand{\lsep}{-0.5cm}
-\newcommand{\psep}{-0.6cm}
-\renewcommand{\labelitemii}{$\circ$}
+\definecolor{headingblue}{RGB}{20, 56, 122}
+\definecolor{ruleblue}{RGB}{30, 90, 180}
+\definecolor{linkblue}{RGB}{25, 100, 200}
+\definecolor{darkgray}{RGB}{68, 68, 68}
 
 \pagestyle{empty}
+\raggedbottom
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\titlespacing*{\section}{0pt}{9pt}{4pt}
 
-%-----------------------------------------------------------
-% Custom commands
-\newcommand{\resitem}[1]{\item #1 \vspace{-2pt}}
-\newcommand{\resheading}[1]{{\small \colorbox{mygrey}{\begin{minipage}{0.975\textwidth}{\textbf{#1}}\end{minipage}}}}
+\titleformat{\section}
+  {\bfseries\normalsize\color{headingblue}}
+  {}{0em}{}
+  [{\color{ruleblue}\vspace{2pt}\titlerule}]
+
+\setlist[itemize]{leftmargin=1.3em, itemsep=2pt, topsep=3pt, parsep=0pt, partopsep=0pt}
+\renewcommand{\labelitemi}{{\color{ruleblue}$\bullet$}}
 
 %-----------------------------------------------------------
 \begin{document}
 
-\hspace{0.5cm}\\[-1.8cm]
+%============================================================
+% HEADER
+%============================================================
+\begin{center}
+  {\LARGE \textbf{\color{headingblue}VIRINCHI ADDANKI}}\\[1pt]
+  {\small\color{darkgray}
+    Python \& AI Engineer \quad{\color{ruleblue}|}\quad
+    Data Pipelines \& Scraping \quad{\color{ruleblue}|}\quad
+    Automation \& Cloud
+  }\\[1pt]
+  {\small\color{darkgray}
+    Hyderabad, India \quad{\color{ruleblue}|}\quad
+    \href{mailto:virinchiaddanki@gmail.com}{virinchiaddanki@gmail.com} \quad{\color{ruleblue}|}\quad
+    +91 6300906085
+  }\\[1pt]
+  {\small
+    \href{https://www.linkedin.com/in/virinchi-addanki/}{linkedin.com/in/virinchi-addanki}
+    \quad{\color{ruleblue}|}\quad
+    \href{https://github.com/addanki-virinchi}{github.com/addanki-virinchi}
+    \quad{\color{ruleblue}|}\quad
+    \href{https://virinchi-addanki.onrender.com/}{virinchi-addanki.onrender.com}
+  }
+\end{center}
 
-\textbf{VIRINCHI ADDANKI} \hspace{8.0cm} {\bf \href{mailto:virinchiaddanki@gmail.com}{virinchiaddanki@gmail.com}}\\
-\indent {\bf Automation Engineer | Python} \hspace{6.7cm} {\bf +91 6300906085} \\
-\indent {\bf Hyderabad, India} \hspace{8.9cm}
-{\bf \href{https://www.linkedin.com/in/virinchi-addanki/}{LinkedIn} | \href{https://github.com/addanki-virinchi}{GitHub} | \href{https://virinchi-addanki.onrender.com/}{Portfolio}}\\
+\vspace{2pt}
 
-\vspace{-2mm}
+%============================================================
+% PROFESSIONAL SUMMARY
+%============================================================
+\section{PROFESSIONAL SUMMARY}
 
-%-----------------------------------------------------------
-\resheading{\textbf{PROFESSIONAL SUMMARY}}\\[\lsep]\\
+Python engineer with 2 years of production experience in
+\textbf{web scraping, large-scale data cleaning, browser automation, and LLM integration}.
+Currently at RadixSol, cleaning \textbf{30M+ healthcare professional records},
+running scrapers and a contact-lookup API on top of them, and scaling a vendor management system.
+Previously deployed scheduled automation on \textbf{Google Cloud Platform}
+(Compute Engine, GKE) and built \textbf{REST APIs, Chrome extensions, and Selenium and Playwright}
+bots for JavaScript-heavy sites, cutting operational errors by up to \textbf{90\%}.
 
-\hspace{0.11cm}
-\begin{minipage}{0.98\textwidth}
-Python Automation Engineer with 1+ year of production experience building
-\textbf{workflow automation systems, browser-based automation, and cloud-deployed
-scheduled tasks}.
-Proven track record of deploying automation on \textbf{Google Cloud Platform}
-(Compute Engine, GKE) and handling complex, JavaScript-driven applications using
-\textbf{Selenium and Playwright}.
-Experienced in building full-stack automation platforms with
-\textbf{REST APIs, JWT authentication, Firebase, and third-party integrations},
-reducing manual workloads by up to \textbf{90\%} and ensuring reliable,
-time-bound execution.
-\end{minipage}
+\vspace{2pt}
 
-\vspace{4mm}
+%============================================================
+% TECHNICAL SKILLS
+%============================================================
+\section{TECHNICAL SKILLS}
 
-%-----------------------------------------------------------
-\resheading{\textbf{PROFESSIONAL EXPERIENCE}}
+\vspace{2pt}
+\textbf{\color{headingblue}Programming Languages:} Python (primary), JavaScript, SQL \\[1pt]
+\textbf{\color{headingblue}Generative AI \& LLMs:} LLM API Integration (OpenAI, Gemini), Self-hosted Qwen, Prompt Engineering, Hugging Face \\[1pt]
+\textbf{\color{headingblue}Scraping \& Automation:} Selenium, Playwright, BeautifulSoup, Chrome Extensions, Cron Jobs, Workflow Automation \\[1pt]
+\textbf{\color{headingblue}Backend \& APIs:} Django, FastAPI, REST APIs, JWT Authentication, Microservices, API Integration \\[1pt]
+\textbf{\color{headingblue}Cloud \& DevOps:} Google Cloud Platform (GKE, Compute Engine), Docker, Kubernetes, GitHub Actions, CI/CD Pipelines \\[1pt]
+\textbf{\color{headingblue}Data Engineering:} Pandas, NumPy, PostgreSQL, JSON Normalization, OCR, Data Cleaning \& Deduplication \\[1pt]
+\textbf{\color{headingblue}Frontend \& Databases:} React (JSX), Firebase (Firestore), MySQL, PostgreSQL, HTML, CSS \\[1pt]
+\textbf{\color{headingblue}Tools:} VS Code, Cursor, Claude Code, Codex, Git
+
+\vspace{2pt}
+
+%============================================================
+% PROFESSIONAL EXPERIENCE
+%============================================================
+\section{PROFESSIONAL EXPERIENCE}
+
+\vspace{2pt}
+% --- RadixSol ---
+\textbf{\color{headingblue}AI Engineer --- Healthcare Data \& Vendor Management System} \hfill \textit{\small Jun 2026 -- present}\\
+\textit{\small\color{darkgray}RadixSol \textbar{} US (Remote)}
 
 \begin{itemize}
-
-\item {\bf Software Engineer — Automation \& Cloud Infrastructure}
-\textit{[BotRecruit]}
-\textit{\hfill {Jan 2025 -- Jan 2026 | UK (Remote)}}
-\begin{itemize}
-\item Architected and deployed production-grade automation workflows
-to optimize operational scheduling on dynamic, JavaScript-rendered platforms.
-\item Designed resilient browser automation using
-\textbf{Selenium and Playwright} with robust session handling and wait strategies.
-\item Containerized and deployed automation services on
-\textbf{Google Kubernetes Engine and Compute Engine}
-to enable scalable, infrastructure-independent execution.
-\item Configured \textbf{Cron Jobs and instance scheduling}
-to trigger automation within defined operational windows,
-maintaining consistent on-time execution across time zones.
-\item Built automated validation and monitoring checks that reduced
-operational errors by over \textbf{90\%}.
-\item Implemented CI/CD pipelines using \textbf{GitHub Actions}
-for automated testing and deployment.
+  \item Cleaned, deduplicated, and validated \textbf{30M+ healthcare professional records} with Python and PostgreSQL, with automated monitoring to keep the database consistent as new data arrived.
+  \item Integrated a \textbf{Qwen LLM} into the data quality pipeline to flag inconsistent, missing, or suspicious records for review.
+  \item Built \textbf{web scrapers} that collect healthcare professional details across multiple US states for candidate sourcing.
+  \item Built a \textbf{contact-lookup API} that returns a professional's contact details from a first name, last name, and address.
+  \item Scaled the \textbf{Vendor Management System} (\textbf{radixsolvms.com}), where staffing vendors submit healthcare professionals against job postings synced through APIs.
+  \item Built \textbf{Chrome extensions} and can replicate the behavior of existing ones, extending automation to workflows that have no API.
 \end{itemize}
 
-\end{itemize}
+\vspace{5pt}
+% --- BotRecruit ---
+\textbf{\color{headingblue}Software Engineer --- AI Automation \& Cloud Infrastructure} \hfill \textit{\small Jan 2025 -- Jan 2026}\\
+\textit{\small\color{darkgray}BotRecruit \textbar{} UK (Remote)}
 
 \begin{itemize}
-
-\item {\bf Python Engineer (Freelance) — Full-Stack Automation}
-\textit{[CRM Group Consulting]}
-\textit{\hfill {Sep 2024 -- Feb 2025 | US (Remote)}}
-\begin{itemize}
-\item Built \textbf{VocalLocal}, an AI-powered platform for recording,
-transcribing, and translating audio across \textbf{20+ languages}.
-\item Engineered backend services using \textbf{Django and FastAPI},
-exposing secure REST APIs consumed by a web frontend.
-\item Implemented \textbf{JWT-based authentication}
-and controlled access for user sessions and third-party services.
-\item Integrated \textbf{Firebase (Firestore)} for real-time data storage
-and session metadata management.
-\item Automated AI workflows using third-party language models,
-reducing communication delays by up to \textbf{80\%}.
-\item Implemented subscription-based billing and automated payment workflows.
+  \item Architected production-grade \textbf{browser automation pipelines} using \textbf{Selenium and Playwright} with session handling, dynamic waits, and retry logic on JavaScript-rendered platforms.
+  \item Containerized services with \textbf{Docker} and deployed on \textbf{GKE and Compute Engine}; implemented \textbf{CI/CD pipelines via GitHub Actions} with automated monitoring --- \textbf{reducing operational errors by 90\%}.
+  \item Took full \textbf{ownership} of cross-timezone GCP infrastructure and cron scheduling, ensuring zero-downtime deployments for enterprise clients.
 \end{itemize}
 
-\end{itemize}
+\vspace{5pt}
+% --- CRM Group Consulting ---
+\textbf{\color{headingblue}Python Engineer --- Generative AI \& Full-Stack Development} \hfill \textit{\small Sep 2024 -- Feb 2025}\\
+\textit{\small\color{darkgray}CRM Group Consulting \textbar{} US (Remote)}
 
 \begin{itemize}
-
-\item {\bf Freelance Python \& Automation Engineer}
-\textit{[Independent Consultant]}
-\textit{\hfill {Sep 2024 -- Present | Remote}}
-\begin{itemize}
-\item Built scalable automation and data collection pipelines
-for international clients across multiple business domains.
-\item Integrated authenticated and custom data interfaces
-to extract structured datasets from complex platforms.
-\item Developed a \textbf{React + Firebase} platform with
-JWT-based authentication for automated data ingestion and storage.
-\item Automated targeted lead data collection for a consumer-facing startup,
-increasing outreach effectiveness by \textbf{80\%}.
-\item Processed and standardized \textbf{400,000+ records}
-using Pandas-based cleaning, normalization, and deduplication logic.
+  \item Built \textbf{VocalLocal}, a production-grade \textbf{AI-powered SaaS platform} for audio transcription and translation across \textbf{20+ languages}, using \textbf{LLM APIs} for business automation.
+  \item Engineered \textbf{Django and FastAPI microservices} with JWT authentication, role-based access control, and Firebase Firestore --- \textbf{reducing processing delays by 80\%}.
+  \item Designed and deployed \textbf{AI-driven communication workflows} with subscription billing, owning the product from prototype to production with an active user base.
 \end{itemize}
 
-\end{itemize}
-
-%-----------------------------------------------------------
-\resheading{\textbf{INTERNSHIPS}}
-
-\begin{itemize}
-
-\item {\bf Web Scraping Intern} \textit{[JustGetLeads]}
-\textit{\hfill {Oct 2024 -- Dec 2024 | Remote}}
-\begin{itemize}
-\item Automated collection and structuring of restaurant and catering
-business datasets to support scalable client outreach.
-\end{itemize}
-
-\item {\bf Data Scraper Intern} \textit{[1.5 Degree]}
-\textit{\hfill {Feb 2025 -- Apr 2025 | Remote}}
-\begin{itemize}
-\item Automated repetitive business research workflows and
-structured datasets for internal analytics and reporting.
-\end{itemize}
-
-\end{itemize}
-
-%-----------------------------------------------------------
-\resheading{\textbf{KEY PROJECTS}}
+\vspace{5pt}
+% --- Freelance ---
+\textbf{\color{headingblue}Python \& AI Automation Engineer (Freelance)} \hfill \textit{\small Sep 2024 -- present}\\
+\textit{\small\color{darkgray}Independent Consultant \textbar{} Remote}
 
 \begin{itemize}
-
-\item {\bf VocalLocal — AI Automation Platform}
-\begin{itemize}
-\item End-to-end automation of AI-driven transcription and translation
-using Django, FastAPI, Firebase, JWT, and subscription billing.
-\item Actively serving real users in a production environment.
-\end{itemize}
-\item{\bf Intelligent PDF Data Extraction using Qwen-32B LLM}
-\begin{itemize}
-    \item Integrated the Qwen-32B model from Hugging Face into a local pipeline to perform context-aware extraction of structured data from complex and unstructured PDF documents.
-    \item Automated preprocessing, OCR handling, and JSON-based output generation to enable scalable batch processing and downstream analytics.
+  \item Engineered scalable \textbf{data collection and AI automation pipelines} for international clients across multiple verticals, on JavaScript-heavy platforms.
+  \item Processed and standardized \textbf{400,000+ records} using \textbf{Pandas-based} cleaning, normalization, and deduplication pipelines.
+  \item Developed a \textbf{React + Firebase} internal data platform with JWT authentication and automated lead generation workflows, \textbf{increasing outreach effectiveness by 80\%}.
 \end{itemize}
 
-\item {\bf Nationwide School Data Extraction System (India)}
+\vspace{2pt}
+
+%============================================================
+% KEY PROJECTS
+%============================================================
+\section{KEY PROJECTS}
+
+\vspace{2pt}
+
+\textbf{\color{headingblue}VocalLocal --- AI-Powered Transcription \& Translation SaaS}
 \begin{itemize}
-\item Developed scalable, multithreaded scraping scripts to extract and structure data for 4,00,000+ schools across India.
-\item Implemented logging, retry mechanisms, and robust error handling to ensure reliable large-scale data collection and processing.
+  \item Built a \textbf{production-grade SaaS application} for voice transcription and translation using \textbf{LLM APIs (OpenAI, Gemini)}, enabling multilingual processing.
+  \item Engineered an \textbf{audio chunking pipeline} that splits long recordings and processes them in parallel for accurate, scalable transcription.
+  \item Built the end-to-end workflow, including \textbf{audio recording, API integration, and real-time response handling}, with Django, FastAPI, Firebase, and JWT authentication.
 \end{itemize}
 
-\item {\bf Internal Data Platform (In Progress)}
+\vspace{2pt}
+
+\textbf{\color{headingblue}Intelligent PDF Data Extraction --- Qwen-32B LLM Pipeline}
 \begin{itemize}
-\item Developing a React + Firebase platform with authenticated
-REST endpoints for automated data ingestion and retrieval.
+  \item Deployed a \textbf{Qwen-32B LLM on RunPod} to extract structured data from complex, unstructured textile business PDFs.
+  \item Designed \textbf{OCR preprocessing and JSON-based extraction pipelines} for messy, inconsistent document formats, and tuned system prompts to improve output accuracy.
 \end{itemize}
 
+\vspace{2pt}
+
+\textbf{\color{headingblue}Nationwide School Data Extraction System --- India (400K+ Records)}
+\begin{itemize}
+  \item Developed \textbf{multithreaded scraping systems} that extracted and structured data for 400,000+ schools, with logging, retries, and error handling.
 \end{itemize}
 
-%-----------------------------------------------------------
-\resheading{\textbf{TECHNICAL SKILLS}}
+\vspace{2pt}
 
+%============================================================
+% EDUCATION
+%============================================================
+\section{EDUCATION}
+
+\vspace{2pt}
+
+\textbf{\color{headingblue}Bachelor of Technology --- Computer Science \& Engineering} \hfill \textit{\small 2021 -- 2025}\\
+\textit{\small\color{darkgray}Parul University, Gujarat} \hfill \small CGPA: 8.17
+
+\vspace{2pt}
+
+\textbf{\color{headingblue}Senior Secondary (XII)} \hfill \textit{\small 2019 -- 2021}\\
+\textit{\small\color{darkgray}Narayana Junior College, Vijayawada} \hfill \small 94.8\%
+
+\vspace{2pt}
+
+\textbf{\color{headingblue}High School (X)} \hfill \textit{\small 2019}\\
+\textit{\small\color{darkgray}St. John's High School, Bantumilli} \hfill \small CGPA: 10.0
+
+\vspace{2pt}
+
+%============================================================
+% CERTIFICATIONS
+%============================================================
+\section{CERTIFICATIONS}
+
+\vspace{2pt}
 \begin{itemize}
-\item \textbf{Languages:} Python, JavaScript, SQL
-\item \textbf{Automation:} Selenium, Playwright, BeautifulSoup
-\item \textbf{APIs \& Auth:} REST APIs, FastAPI, JWT, Third-Party API Integrations
-\item \textbf{Cloud \& DevOps:} GCP (Compute Engine, GKE), Docker, Cron Jobs, GitHub Actions
-\item \textbf{Web / Full-Stack:} Django, React (JSX), Firebase (Firestore), HTML, CSS
-\item \textbf{Data:} Pandas, NumPy, MySQL, MongoDB, Data Cleaning, JSON Normalization
-\item \textbf{Tools:} Postman, VS Code, Jupyter, Git, Claude Code, Cursor, Overleaf
-\end{itemize}
-
-%-----------------------------------------------------------
-\resheading{\textbf{EDUCATION}}\\[\lsep]\\
-
-\indent
-\begin{tabular}{ p{3cm} @{\hskip 0.15in} p{6cm} @{\hskip 0.15in} p{4cm} @{\hskip 0.15in} p{2cm} }
-\toprule
-\textbf{Degree} & \textbf{Institute} & \textbf{Year} & \textbf{Score} \\
-\midrule
-B.Tech (CSE) & Parul University, Gujarat & 2021--2025 & 8.19 CGPA \\
-Senior Secondary & Narayana Junior College, Vijayawada & 2019--2021 & 94.8\% \\
-High School & St. John's, Bantumilli & 2019 & 10 CGPA \\
-\bottomrule
-\end{tabular}
-
-
-
-\vspace{3mm}
-
-%-----------------------------------------------------------
-\resheading{\textbf{CERTIFICATIONS}}
-
-\begin{itemize}
-\item SQL Bootcamp -- Udemy \\
-\href{https://www.udemy.com/certificate/UC-d3b76d22-69b1-45dc-86fd-7a969b920a5e/}{Certificate Link}
-
-\item SQL (Intermediate) -- HackerRank \\
-\href{https://www.hackerrank.com/certificates/4e195a7134d8}{Certificate Link}
-\item Google
+  \item \textbf{SQL Bootcamp} --- Udemy \quad
+        \href{https://www.udemy.com/certificate/UC-d3b76d22-69b1-45dc-86fd-7a969b920a5e/}{\textit{View Certificate}}
+  \item \textbf{SQL (Intermediate)} --- HackerRank \quad
+        \href{https://www.hackerrank.com/certificates/4e195a7134d8}{\textit{View Certificate}}
+  \item \textbf{GitHub Actions for CI/CD} --- LinkedIn Learning \quad
+        \href{https://www.linkedin.com/learning/certificates/c82ac8054db7c48c4e789bfb0b68a86ebcbdf76702203c789014411e7bdb015a}{\textit{View Certificate}}
+  \item \textbf{Introduction to Agent Skills (Claude)} --- Anthropic \quad
+        \href{https://verify.skilljar.com/c/uuf5w9ukj2pd}{\textit{View Certificate}}
 \end{itemize}
 
 \end{document}

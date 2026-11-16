@@ -2,17 +2,18 @@
    Tokens — ink-tinted neutral ramp, one accent
 ─────────────────────────────────────────────────────────── */
 :root {
-  --bg-deep: #07080d;
-  --bg:      #0b0d14;
-  --card:    #11141c;
-  --raised:  #1a1e28;
-  --line:    rgba(238, 240, 245, 0.08);
+  --bg-deep: #071229;
+  --bg:      #0b1a3a;
+  --card:    #112450;
+  --raised:  #1a3166;
+  --line:    rgba(190, 215, 255, 0.14);
 
-  --text:    #eef0f5;
-  --text-2:  #a3a9b8;
-  --muted:   #7a8296;
+  --text:    #f0f5ff;
+  --text-2:  #bccae8;
+  --muted:   #93a7d2;
 
-  --accent:  #6cb4ee;
+  --accent:  #6cb8ff;
+  --accent-ink: #06142e;
   --ok:      #4cc38a;
 
   --sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -34,7 +35,7 @@ body {
   font-size: 15px;
   line-height: 24px;
   color: var(--text);
-  background: var(--bg);
+  background: var(--bg) linear-gradient(180deg, #12306f 0, #0b1a3a 760px) no-repeat;
   min-height: 100vh;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
@@ -113,12 +114,12 @@ a:hover { color: var(--text); }
   font-size: 14px;
   font-weight: 500;
   line-height: 24px;
-  color: var(--bg);
-  background: var(--text);
+  color: var(--accent-ink);
+  background: var(--accent);
   text-decoration: none;
   transition: background-color 150ms var(--ease), transform 150ms var(--ease);
 }
-.nav-cta:hover { color: var(--bg); background: #ffffff; }
+.nav-cta:hover { color: var(--accent-ink); background: #9bd0ff; }
 .nav-cta:active { transform: scale(0.97); }
 
 .nav-toggle {
@@ -228,17 +229,17 @@ a:hover { color: var(--text); }
 }
 .btn:active { transform: scale(0.97); }
 .btn-primary {
-  color: var(--bg);
-  background: var(--text);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  color: var(--accent-ink);
+  background: var(--accent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
-.btn-primary:hover { color: var(--bg); background: #ffffff; }
+.btn-primary:hover { color: var(--accent-ink); background: #9bd0ff; }
 .btn-secondary {
   color: var(--text);
   background: var(--raised);
   border: 1px solid var(--line);
 }
-.btn-secondary:hover { color: var(--text); border-color: rgba(238, 240, 245, 0.2); }
+.btn-secondary:hover { color: var(--text); border-color: var(--accent); }
 
 .meta {
   margin-top: 24px;
@@ -439,7 +440,7 @@ a:hover { color: var(--text); }
   grid-template-columns: repeat(3, 1fr);
   gap: 16px;
   padding: 16px;
-  background: var(--bg);
+  background: var(--bg-deep);
   border: 1px solid var(--line);
   border-radius: 8px;
 }
@@ -564,23 +565,10 @@ a:hover { color: var(--text); }
   color: var(--muted);
 }
 
-/* ───────────────────────────────────────────────────────────
-   Entrance — one short fade and rise per section
-─────────────────────────────────────────────────────────── */
-.js .reveal {
-  opacity: 0;
-  transform: translateY(8px);
-}
-.js .reveal.visible {
-  opacity: 1;
-  transform: none;
-  transition: opacity 400ms var(--ease), transform 400ms var(--ease);
-}
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .js .reveal { opacity: 1; transform: none; }
-  * { transition: none !important; }
+  .js .anim:not(.in) { opacity: 1; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
 /* ───────────────────────────────────────────────────────────
@@ -624,3 +612,55 @@ a:hover { color: var(--text); }
   .timeline-item { grid-template-columns: 1fr; gap: 8px; }
   .cs-results { grid-template-columns: 1fr; }
 }
+
+/* ───────────────────────────────────────────────────────────
+   Motion — entrances and hover
+─────────────────────────────────────────────────────────── */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes wordup {
+  from { transform: translateY(105%); }
+  to   { transform: none; }
+}
+
+/* Hero loads in a sequence */
+.hero-copy > * { animation: rise 700ms var(--ease) backwards; }
+.hero-copy > :nth-child(1) { animation-delay: 60ms; }
+.hero-copy > :nth-child(3) { animation-delay: 420ms; }
+.hero-copy > :nth-child(4) { animation-delay: 520ms; }
+.hero-copy > :nth-child(5) { animation-delay: 600ms; }
+.portrait { animation: rise 800ms var(--ease) 300ms backwards; }
+
+.hero h1 .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; }
+.hero h1 .w > span {
+  display: inline-block;
+  animation: wordup 800ms var(--ease) backwards;
+  animation-delay: calc(140ms + var(--i) * 70ms);
+}
+
+/* Cards and rows rise as they enter the viewport */
+.js .anim:not(.in) { opacity: 0; }
+.anim.in {
+  animation: rise 600ms var(--ease) backwards;
+  animation-delay: calc(var(--i, 0) * 80ms);
+}
+
+.stat, .vp-card, .cs-card, .why-card, .portrait {
+  transition: transform 220ms var(--ease), border-color 220ms var(--ease), background-color 220ms var(--ease), box-shadow 220ms var(--ease);
+}
+.stat:hover, .vp-card:hover, .cs-card:hover, .why-card:hover {
+  transform: translateY(-4px);
+  background: #152b5e;
+  border-color: rgba(108, 184, 255, 0.5);
+  box-shadow: 0 12px 32px rgba(3, 10, 28, 0.45);
+}
+.tag { transition: color 150ms var(--ease), border-color 150ms var(--ease); }
+.cs-card:hover .tag, .vp-card:hover .tag { color: var(--text); border-color: rgba(108, 184, 255, 0.35); }
+.vp-card:hover .vp-icon { color: var(--accent); }
+.vp-icon { transition: color 220ms var(--ease); }
+.stack-row { transition: background-color 180ms var(--ease); }
+.stack-row:hover { background: rgba(108, 184, 255, 0.06); }
+.timeline-item .timepill { transition: color 180ms var(--ease); }
+.timeline-item:hover .timepill { color: var(--accent); }

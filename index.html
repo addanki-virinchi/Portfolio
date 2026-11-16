@@ -29,7 +29,7 @@
   <main class="page">
 
     <!-- Hero -->
-    <header class="hero reveal" id="about">
+    <header class="hero" id="about">
       <div class="hero-copy">
         <p class="status"><span class="status-dot"></span>Open to remote roles and contracts</p>
         <h1>I build data pipelines and browser automation that run without supervision</h1>
@@ -67,7 +67,7 @@
     </header>
 
     <!-- Results -->
-    <section class="section stats-section reveal" id="stats">
+    <section class="section stats-section " id="stats">
       <div class="section-head">
         <h2>Results</h2>
       </div>
@@ -96,7 +96,7 @@
     </section>
 
     <!-- Services -->
-    <section class="section reveal" id="services">
+    <section class="section" id="services">
       <div class="section-head">
         <h2>What I build</h2>
       </div>
@@ -141,7 +141,7 @@
     </section>
 
     <!-- Stack -->
-    <section class="section reveal" id="skills">
+    <section class="section" id="skills">
       <div class="section-head">
         <h2>Stack</h2>
       </div>
@@ -186,7 +186,7 @@
     </section>
 
     <!-- Projects -->
-    <section class="section reveal" id="projects">
+    <section class="section" id="projects">
       <div class="section-head">
         <h2>Projects in production</h2>
       </div>
@@ -342,7 +342,7 @@
     </section>
 
     <!-- Work history -->
-    <section class="section reveal" id="work">
+    <section class="section" id="work">
       <div class="section-head">
         <h2>Work history</h2>
       </div>
@@ -434,7 +434,7 @@
     </section>
 
     <!-- How I work -->
-    <section class="section reveal">
+    <section class="section">
       <div class="section-head">
         <h2>How I work</h2>
       </div>
@@ -459,7 +459,7 @@
     </section>
 
     <!-- Credentials + contact -->
-    <section class="section split reveal" id="contact">
+    <section class="section split " id="contact">
       <div>
         <h2>Credentials</h2>
         <ul class="list">
@@ -490,17 +490,26 @@
   </main>
 
   <script>
-    // One short fade and rise per section
-    const revealObserver = new IntersectionObserver(
-      entries => entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          revealObserver.unobserve(entry.target);
-        }
-      }),
-      { threshold: 0.05 }
-    );
-    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+    // Split the headline into words so they rise in one by one
+    document.querySelectorAll('.hero h1').forEach(h1 => {
+      const words = h1.textContent.trim().split(/\s+/);
+      h1.setAttribute('aria-label', words.join(' '));
+      h1.innerHTML = words.map((w, i) =>
+        `<span class="w" aria-hidden="true"><span style="--i:${i}">${w}</span></span>`).join(' ');
+    });
+
+    // Cards, rows and headings rise in, staggered within their group
+    const anims = document.querySelectorAll(
+      '.section-head, .stat, .vp-card, .stack-row, .cs-card, .timeline-item, .why-card, .split > div, .footer');
+    anims.forEach(el => {
+      el.classList.add('anim');
+      const siblings = [...el.parentElement.children].filter(c => c.classList.contains('anim') || c === el);
+      el.style.setProperty('--i', Math.min(siblings.indexOf(el), 5));
+    });
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }), { threshold: 0.12 });
+    anims.forEach(el => io.observe(el));
 
     // Result counters
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

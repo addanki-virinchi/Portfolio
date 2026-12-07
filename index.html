@@ -96,6 +96,35 @@
       </aside>
     </header>
 
+    <!-- Quick facts for recruiters -->
+    <section class="section facts-section" id="facts" aria-labelledby="facts-title">
+      <div class="facts-card">
+        <h2 class="facts-title" id="facts-title">Quick facts for recruiters</h2>
+        <dl class="facts">
+          <div class="fact">
+            <dt>Looking for</dt>
+            <dd>Data Engineer<br>Python Automation Engineer<br>Web Scraping Engineer</dd>
+          </div>
+          <div class="fact">
+            <dt>Work type</dt>
+            <dd>Full-time remote<br>Contract / freelance<br>Full-time in South India</dd>
+          </div>
+          <div class="fact">
+            <dt>Start date</dt>
+            <dd><span class="fact-ok"><span class="status-dot"></span>Available immediately</span></dd>
+          </div>
+          <div class="fact">
+            <dt>Working hours</dt>
+            <dd>IST business hours<br>Full UK working day<br>US East Coast mornings</dd>
+          </div>
+          <div class="fact">
+            <dt>Based in</dt>
+            <dd>Hyderabad, India<br><span class="fact-sub">IST, UTC+5:30</span><span class="fact-sub fact-now" id="ist-now"></span></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
     <!-- Results -->
     <section class="section stats-section " id="stats">
       <div class="section-head">
@@ -623,6 +652,15 @@
         }, 2000);
       });
     });
+
+    // Live time in Hyderabad, so a recruiter can tell if now is a good moment to call
+    const istNow = document.getElementById('ist-now');
+    if (istNow) {
+      const fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit' });
+      const tick = () => { istNow.textContent = 'Now ' + fmt.format(new Date()); };
+      tick();
+      setInterval(tick, 30000);
+    }
 
     // Mobile nav
     const navToggle = document.getElementById('navToggle');

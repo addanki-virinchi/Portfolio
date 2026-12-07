@@ -241,6 +241,19 @@ a:hover { color: var(--text); }
 }
 .btn-secondary:hover { color: var(--text); border-color: var(--accent); }
 
+/* Copy-email button: a <button>, so it needs the page font and a pointer */
+button.btn { font-family: inherit; cursor: pointer; }
+.copy-email { gap: 8px; }
+.copy-email svg {
+  width: 16px; height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.copy-email.copied, .copy-email.copied:hover { color: var(--ok); border-color: var(--ok); }
+
 .meta {
   margin-top: 24px;
   font-family: var(--mono);

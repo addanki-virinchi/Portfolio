@@ -64,6 +64,10 @@
         </p>
         <div class="actions">
           <a class="btn btn-primary" href="mailto:virinchiaddanki@gmail.com">Email me</a>
+          <button type="button" class="btn btn-secondary copy-email" data-email="virinchiaddanki@gmail.com" aria-label="Copy email address virinchiaddanki@gmail.com">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-1a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h1"/></svg>
+            <span class="copy-label" aria-live="polite">Copy email</span>
+          </button>
           <a class="btn btn-secondary" href="https://github.com/addanki-virinchi" target="_blank" rel="noreferrer">GitHub</a>
           <a class="btn btn-secondary" href="Virinchi-Addanki-Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
         </div>
@@ -539,6 +543,10 @@
         <p class="cta-sub">Freelance contracts &middot; remote roles &middot; startup engagements</p>
         <div class="actions">
           <a class="btn btn-primary" href="mailto:virinchiaddanki@gmail.com?subject=Project%20enquiry">Email Virinchi</a>
+          <button type="button" class="btn btn-secondary copy-email" data-email="virinchiaddanki@gmail.com" aria-label="Copy email address virinchiaddanki@gmail.com">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-1a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h1"/></svg>
+            <span class="copy-label" aria-live="polite">Copy email</span>
+          </button>
           <a class="btn btn-secondary" href="https://www.linkedin.com/in/virinchi-addanki/" target="_blank" rel="noreferrer">LinkedIn</a>
         </div>
       </div>
@@ -586,6 +594,35 @@
 
     // Result numbers are shown as written in the HTML: no count-up animation,
     // so nobody screenshots or reads a half-counted figure.
+
+    // Copy email: a mailto link does nothing for someone without a mail app set up,
+    // so give them the address in one click
+    document.querySelectorAll('.copy-email').forEach(btn => {
+      const label = btn.querySelector('.copy-label');
+      const original = label.textContent;
+      btn.addEventListener('click', async () => {
+        const email = btn.dataset.email;
+        try {
+          await navigator.clipboard.writeText(email);
+        } catch (err) {
+          const t = document.createElement('textarea');
+          t.value = email;
+          t.setAttribute('readonly', '');
+          t.style.cssText = 'position:fixed;opacity:0';
+          document.body.appendChild(t);
+          t.select();
+          document.execCommand('copy');
+          t.remove();
+        }
+        label.textContent = 'Copied \u2713';
+        btn.classList.add('copied');
+        clearTimeout(btn._reset);
+        btn._reset = setTimeout(() => {
+          label.textContent = original;
+          btn.classList.remove('copied');
+        }, 2000);
+      });
+    });
 
     // Mobile nav
     const navToggle = document.getElementById('navToggle');

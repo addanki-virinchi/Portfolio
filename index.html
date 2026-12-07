@@ -5,6 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Virinchi Addanki | Python Automation &amp; Data Engineer</title>
   <meta name="description" content="Python engineer building web scrapers, data pipelines, Chrome extensions and LLM integrations that run in production. Currently cleaning 30M+ healthcare records at RadixSol.">
+  <!-- Site URL: when a custom domain is connected, replace https://virinchi-addanki.onrender.com in the 4 tags below -->
+  <link rel="canonical" href="https://virinchi-addanki.onrender.com/">
+  <meta name="theme-color" content="#0b1a3a">
+
+  <!-- Link previews (LinkedIn, WhatsApp, Slack, X) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Virinchi Addanki">
+  <meta property="og:title" content="Virinchi Addanki | Python Automation &amp; Data Engineer">
+  <meta property="og:description" content="I build data pipelines and browser automation that run without supervision. 30M+ healthcare records cleaned at RadixSol. Open to remote roles and contracts.">
+  <meta property="og:url" content="https://virinchi-addanki.onrender.com/">
+  <meta property="og:image" content="https://virinchi-addanki.onrender.com/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Virinchi Addanki, Python automation and data engineer">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Virinchi Addanki | Python Automation &amp; Data Engineer">
+  <meta name="twitter:description" content="Data pipelines and browser automation that run without supervision. Open to remote roles and contracts.">
+  <meta name="twitter:image" content="https://virinchi-addanki.onrender.com/assets/og-image.jpg">
+
+  <!-- Icons -->
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
   <script>document.documentElement.classList.add('js');</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -49,7 +73,7 @@
 
       <aside class="portrait">
         <div class="portrait-img">
-          <img src="assets/profile.png" alt="Virinchi Addanki">
+          <img src="assets/profile.webp" alt="Virinchi Addanki" width="600" height="600" fetchpriority="high">
         </div>
         <p class="portrait-name">Virinchi Addanki</p>
         <p class="portrait-meta">Hyderabad, India &middot; UTC+5:30</p>
@@ -73,23 +97,23 @@
       </div>
       <div class="stat-grid">
         <div class="stat stat-lead">
-          <div class="stat-num" data-target="30" data-suffix="M+">30M+</div>
+          <div class="stat-num">30M+</div>
           <div class="stat-label">healthcare professional records cleaned and deduplicated at RadixSol</div>
         </div>
         <div class="stat">
-          <div class="stat-num" data-target="400" data-suffix="K+">400K+</div>
+          <div class="stat-num">400K+</div>
           <div class="stat-label">school records scraped and delivered</div>
         </div>
         <div class="stat">
-          <div class="stat-num" data-target="90" data-suffix="%">90%</div>
+          <div class="stat-num">90%</div>
           <div class="stat-label">fewer operational errors at BotRecruit</div>
         </div>
         <div class="stat">
-          <div class="stat-num" data-target="80" data-suffix="%">80%</div>
+          <div class="stat-num">80%</div>
           <div class="stat-label">better outreach effectiveness for lead generation clients</div>
         </div>
         <div class="stat">
-          <div class="stat-num" data-target="20" data-suffix="+">20+</div>
+          <div class="stat-num">20+</div>
           <div class="stat-label">languages supported in VocalLocal</div>
         </div>
       </div>
@@ -193,6 +217,10 @@
       <div class="cs-grid">
 
         <div class="cs-card cs-wide">
+          <div class="cs-visual viz-flow" aria-hidden="true">
+            <div class="flow"><div class="flow-node"><span class="flow-k">01</span><span class="flow-t">Scrapers</span><small>US state sources</small></div><span class="flow-arrow"></span><div class="flow-node"><span class="flow-k">02</span><span class="flow-t">Clean + dedupe</span><small>Python &middot; PostgreSQL</small></div><span class="flow-arrow"></span><div class="flow-node flow-hl"><span class="flow-k">03</span><span class="flow-t">Qwen quality check</span><small>flags suspicious rows</small></div><span class="flow-arrow"></span><div class="flow-node"><span class="flow-k">04</span><span class="flow-t">Lookup API + vendor portal</span><small>name &middot; name &middot; address</small></div></div>
+            <p class="viz-foot"><b>30M+</b> healthcare professional records through the pipeline</p>
+          </div>
           <div class="cs-header">
             <div>
               <p class="cs-name">RadixSol &mdash; Healthcare data and vendor management</p>
@@ -225,6 +253,16 @@
         </div>
 
         <div class="cs-card">
+          <div class="cs-visual viz-term" aria-hidden="true">
+            <div class="term-bar"><i></i><i></i><i></i><span>shift-booker &middot; GKE cron job</span></div>
+            <div class="term-body">
+              <p><span class="t-mute">[cron]</span> booking window opened</p>
+              <p><span class="t-mute">[auth]</span> session restored from store</p>
+              <p><span class="t-mute">[wait]</span> schedule grid rendered</p>
+              <p><span class="t-mute">[book]</span> shift validated <span class="t-ok">&#10003;</span> booked <span class="t-ok">&#10003;</span></p>
+              <p><span class="t-mute">[ops]</span> alerts: none<span class="t-cursor"></span></p>
+            </div>
+          </div>
           <div class="cs-header">
             <div>
               <p class="cs-name">BotRecruit &mdash; Healthcare shift automation</p>
@@ -256,12 +294,21 @@
         </div>
 
         <div class="cs-card">
+          <div class="cs-visual viz-wave" aria-hidden="true">
+            <div class="wave-bars"><i style="--h:44%;--d:0ms"></i><i style="--h:85%;--d:45ms"></i><i style="--h:68%;--d:90ms"></i><i style="--h:19%;--d:135ms"></i><i style="--h:36%;--d:180ms"></i><i style="--h:18%;--d:225ms"></i><i style="--h:30%;--d:270ms"></i><i style="--h:37%;--d:315ms"></i><i style="--h:78%;--d:360ms"></i><i style="--h:73%;--d:405ms"></i><i style="--h:19%;--d:450ms"></i><i style="--h:60%;--d:495ms"></i><i style="--h:53%;--d:540ms"></i><i style="--h:23%;--d:585ms"></i><i style="--h:23%;--d:630ms"></i><i style="--h:54%;--d:675ms"></i><i style="--h:62%;--d:720ms"></i><i style="--h:18%;--d:765ms"></i><i style="--h:72%;--d:810ms"></i><i style="--h:78%;--d:855ms"></i><i style="--h:38%;--d:900ms"></i><i style="--h:28%;--d:945ms"></i><i style="--h:19%;--d:990ms"></i><i style="--h:38%;--d:1035ms"></i><i style="--h:18%;--d:1080ms"></i><i style="--h:67%;--d:1125ms"></i></div>
+            <span class="viz-arrow"></span>
+            <div class="wave-out">
+              <span class="chip">Transcribe</span>
+              <span class="chip">Translate</span>
+              <span class="chip chip-hl">20+ languages</span>
+            </div>
+          </div>
           <div class="cs-header">
             <div>
               <p class="cs-name">VocalLocal &mdash; AI voice SaaS</p>
               <p class="cs-client">CRM Group Consulting &middot; US remote &middot; Sep 2024 &ndash; Feb 2025</p>
             </div>
-            <span class="cs-status">Live</span>
+            <span class="cs-status">Shipped</span>
           </div>
           <div class="cs-body">
             <p><strong>Problem</strong> The client needed multi-language audio transcription and translation, earning revenue from launch rather than shipping as a demo.</p>
@@ -284,10 +331,14 @@
           <div class="tags">
             <span class="tag">Django</span><span class="tag">FastAPI</span><span class="tag">Firebase</span><span class="tag">OpenAI</span><span class="tag">Gemini</span><span class="tag">Stripe</span>
           </div>
-          <a class="cs-link" href="https://vocallocal.net" target="_blank" rel="noreferrer">vocallocal.net &#8599;</a>
         </div>
 
         <div class="cs-card">
+          <div class="cs-visual viz-table" aria-hidden="true">
+            <div class="tv-row tv-head"><span>school</span><span>district</span><span>state</span><span>schema</span></div>
+            <div class="tv-row"><span><b style="--w:82%"></b></span><span><b style="--w:64%"></b></span><span><b style="--w:58%"></b></span><span class="t-ok">valid</span></div><div class="tv-row"><span><b style="--w:70%"></b></span><span><b style="--w:80%"></b></span><span><b style="--w:46%"></b></span><span class="t-ok">valid</span></div><div class="tv-row"><span><b style="--w:90%"></b></span><span><b style="--w:55%"></b></span><span><b style="--w:62%"></b></span><span class="t-ok">valid</span></div><div class="tv-row"><span><b style="--w:64%"></b></span><span><b style="--w:72%"></b></span><span><b style="--w:50%"></b></span><span class="t-ok">valid</span></div>
+            <p class="viz-foot"><b>400,000+</b> rows, normalized and validated</p>
+          </div>
           <div class="cs-header">
             <div>
               <p class="cs-name">India school intelligence dataset</p>
@@ -305,6 +356,11 @@
         </div>
 
         <div class="cs-card">
+          <div class="cs-visual viz-pdf" aria-hidden="true">
+            <div class="pdf-page"><b style="--w:60%"></b><b></b><b></b><b style="--w:80%"></b><span class="pdf-tbl"></span><b style="--w:70%"></b></div>
+            <div class="pdf-mid"><span class="viz-arrow"></span><span class="chip chip-hl">Qwen-32B</span><span class="viz-arrow"></span></div>
+            <div class="pdf-json"><p>{</p><p>&nbsp;&nbsp;<span class="j-k">"title"</span>: <span class="j-v">"&hellip;"</span>,</p><p>&nbsp;&nbsp;<span class="j-k">"fields"</span>: { &hellip; },</p><p>&nbsp;&nbsp;<span class="j-k">"tables"</span>: [ &hellip; ]</p><p>}</p></div>
+          </div>
           <div class="cs-header">
             <div>
               <p class="cs-name">LLM PDF data extraction</p>
@@ -322,6 +378,10 @@
         </div>
 
         <div class="cs-card cs-wide">
+          <div class="cs-visual viz-flow" aria-hidden="true">
+            <div class="flow"><div class="flow-node"><span class="flow-k">Stage 1</span><span class="flow-t">Discover listings</span><small>search &middot; paginate</small></div><span class="flow-arrow"></span><div class="flow-node flow-hl"><span class="flow-k">Stage 2</span><span class="flow-t">Enrich each listing</span><small>contacts &middot; ratings &middot; reviews</small></div><span class="flow-arrow"></span><div class="flow-node"><span class="flow-k">Check</span><span class="flow-t">Schema validation</span><small>dedupe &middot; required fields</small></div><span class="flow-arrow"></span><div class="flow-node"><span class="flow-k">Out</span><span class="flow-t">Campaign-ready CSV</span><small>reusable per client</small></div></div>
+            <p class="viz-foot">Two-stage Playwright pipeline with session management</p>
+          </div>
           <div class="cs-header">
             <div>
               <p class="cs-name">Google Maps business data scraper</p>
@@ -402,7 +462,6 @@
             <div class="tl-bullets">
               <div class="tl-bullet">Integrated <strong>OpenAI GPT and Gemini</strong>, making each translation 80% faster</div>
               <div class="tl-bullet">Implemented <strong>Stripe subscription billing</strong> with revenue from launch day</div>
-              <div class="tl-bullet">Live at <a href="https://vocallocal.net" target="_blank" rel="noreferrer">vocallocal.net &#8599;</a></div>
             </div>
             <div class="tags">
               <span class="tag">Django</span><span class="tag">FastAPI</span><span class="tag">Firebase</span><span class="tag">Stripe</span><span class="tag">GPT</span>
@@ -506,37 +565,25 @@
       const siblings = [...el.parentElement.children].filter(c => c.classList.contains('anim') || c === el);
       el.style.setProperty('--i', Math.min(siblings.indexOf(el), 5));
     });
+    // Reveal early: start the entrance while the element is still below the
+    // fold, so a fast scroller never lands on an empty section.
+    const reveal = el => { el.classList.add('in'); io.unobserve(el); };
     const io = new IntersectionObserver(entries => entries.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-    }), { threshold: 0.12 });
+      if (e.isIntersecting) reveal(e.target);
+    }), { rootMargin: '0px 0px 30% 0px', threshold: 0 });
     anims.forEach(el => io.observe(el));
 
-    // Result counters
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function animateCounter(el) {
-      if (!el.dataset.target || reduceMotion) return;
-      const target = +el.dataset.target;
-      const suffix = el.dataset.suffix || '';
-      const duration = 1200;
-      const startTime = performance.now();
-      function update(now) {
-        const progress = Math.min((now - startTime) / duration, 1);
-        const eased = 1 - Math.pow(1 - progress, 3);
-        el.textContent = Math.round(eased * target) + suffix;
-        if (progress < 1) requestAnimationFrame(update);
-      }
-      requestAnimationFrame(update);
-    }
+    // Anything already scrolled past (anchor jumps, back button, restored
+    // scroll position) shows at once instead of waiting to be scrolled to.
+    const revealPassed = () => anims.forEach(el => {
+      if (!el.classList.contains('in') && el.getBoundingClientRect().top < window.innerHeight) reveal(el);
+    });
+    window.addEventListener('load', revealPassed);
+    window.addEventListener('hashchange', () => requestAnimationFrame(revealPassed));
+    window.addEventListener('beforeprint', () => anims.forEach(reveal));
 
-    const counterObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.querySelectorAll('[data-target]').forEach(animateCounter);
-          counterObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.3 });
-    document.querySelectorAll('.stats-section').forEach(el => counterObserver.observe(el));
+    // Result numbers are shown as written in the HTML: no count-up animation,
+    // so nobody screenshots or reads a half-counted figure.
 
     // Mobile nav
     const navToggle = document.getElementById('navToggle');

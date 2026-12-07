@@ -1,0 +1,14 @@
+# Static site: no build step, publish the repo root.
+[build]
+  publish = "."
+
+# Cache images and fonts hard, always re-check the HTML and CSS.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"

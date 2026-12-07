@@ -8,7 +8,7 @@ Static site: `index.html`, `style.css` and `assets/`. No build step.
 2. Host the site:
    - **Netlify** (recommended): Add new site → Import from GitHub → pick this repo. `netlify.toml` already tells it to publish the repo root. Then Domain management → Add a domain, and follow the DNS records it shows.
    - **Staying on Render**: Settings → Custom Domains → Add, then add the CNAME record it gives you at the registrar.
-3. Replace `https://virinchi-addanki.onrender.com` in the `<head>` of `index.html` with the new domain (canonical, `og:url`, `og:image`, `twitter:image`).
+3. Replace `https://virinchi-addanki.onrender.com` with the new domain everywhere in `index.html` (canonical, Open Graph and Twitter tags, the JSON-LD block), `robots.txt` and `sitemap.xml`. Then add the new domain as a property in Google Search Console and resubmit `sitemap.xml`.
 4. Update the link on LinkedIn, GitHub, Upwork and the resume.
 5. Check the link preview: paste the URL into https://www.linkedin.com/post-inspector/ and click Inspect, so LinkedIn refreshes its cache.
 
